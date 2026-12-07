@@ -1,13 +1,8 @@
-use anyhow::{Context, Error, Result};
+use anyhow::Result;
 use serde::{Deserialize, Serialize};
 
 use super::{
-    checks::{signed_releases, CHECKS},
-    datasource::{
-        github,
-        scorecard::{scorecard, Scorecard, ScorecardCheck},
-        security_insights::SecurityInsights,
-    },
+    datasource::{github, security_insights::SecurityInsights},
     metadata::{Exemption, Metadata, METADATA_FILE},
     CheckSet, LinterInput,
 };
@@ -28,7 +23,6 @@ pub(crate) struct CheckInput<'a> {
     pub li: &'a LinterInput,
     pub cm_md: Option<Metadata>,
     pub gh_md: github::md::MdRepository,
-    pub scorecard: Result<Scorecard>,
     pub security_insights: Result<Option<SecurityInsights>>,
 }
 
@@ -36,10 +30,6 @@ impl CheckInput<'_> {
     pub(crate) async fn new(li: &LinterInput) -> Result<CheckInput> {
         // Get CLOMonitor metadata
         let cm_md = Metadata::from(li.root.join(METADATA_FILE))?;
-
-        // The next both actions (get GitHub metadata and get scorecard) make use
-        // of the GitHub token, which when used concurrently, may trigger some
-        // GitHub secondary rate limits. So they should not be run concurrently.
 
         // Get GitHub metadata
         let gh_md = if li.mode == "mix" {
@@ -52,15 +42,6 @@ impl CheckInput<'_> {
             github::md::MdRepository::default()
         };
 
-        // Get OpenSSF scorecard
-
-        let scorecard = if li.mode == "mix" {
-            scorecard(&li.url, &li.github_token)
-                .await
-                .context("error running scorecard command")
-        } else {
-            Ok(Scorecard::default())
-        };
         // Get OpenSSF security insights.
         let security_insights = SecurityInsights::new(&li.root);
 
@@ -69,7 +50,6 @@ impl CheckInput<'_> {
             li,
             cm_md,
             gh_md,
-            scorecard,
             security_insights,
         };
         Ok(ci)
@@ -195,55 +175,6 @@ impl<T> From<Exemption> for CheckOutput<T> {
     }
 }
 
-impl<T> From<Result<Option<&ScorecardCheck>, &Error>> for CheckOutput<T> {
-    fn from(sc_check: Result<Option<&ScorecardCheck>, &Error>) -> Self {
-        match sc_check {
-            Ok(sc_check) => match sc_check {
-                Some(sc_check) => {
-                    let signed_releases =
-                        CHECKS[signed_releases::ID].scorecard_name.as_ref().unwrap();
-                    let mut output = CheckOutput::default();
-                    let pass_threshold = match &sc_check.name {
-                        n if n == signed_releases => 1.0,
-                        _ => 5.0,
-                    };
-                    if sc_check.score >= pass_threshold {
-                        output.passed = true;
-                    }
-                    output.details = Some(format!(
-                        r"# {} OpenSSF Scorecard check
-
-**Score**: {} (check passes with score >= {})
-
-**Reason**: {}
-
-**Details**: {}
-
-**Please see the [check documentation]({}) in the ossf/scorecard repository for more details**",
-                        sc_check.name,
-                        sc_check.score,
-                        pass_threshold,
-                        sc_check.reason,
-                        match &sc_check.details {
-                            Some(details) => format!("\n\n>{}", details.join("\n")),
-                            None => "-".to_string(),
-                        },
-                        sc_check.documentation.url,
-                    ));
-                    output
-                }
-                None => CheckOutput::not_passed(),
-            },
-            Err(err) => {
-                // 记录错误日志（包含完整错误链）
-                // println!("操作失败日志:{} ",format!("{:#}", err) );
-                // 返回带失败原因的结果
-                CheckOutput::failed().fail_reason(Some(format!("{:#}", err)))
-            }
-        }
-    }
-}
-
 /// Wrapper macro that takes care of running some common pre-check operations
 /// and the synchronous check function.
 macro_rules! run {
@@ -313,8 +244,6 @@ pub(crate) use run_async;
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::linter::datasource::scorecard::ScorecardCheckDocs;
-    use anyhow::{format_err, Result};
 
     #[test]
     fn check_output_from_exemption() {
@@ -328,76 +257,6 @@ mod tests {
             CheckOutput {
                 exempt: true,
                 exemption_reason: Some("test".to_string()),
-                ..Default::default()
-            }
-        );
-    }
-
-    #[test]
-    fn check_output_from_scorecard_check_passed() {
-        let sc_check = ScorecardCheck {
-            name: "Code-Review".to_string(),
-            reason: "reason".to_string(),
-            details: Some(vec!["details".to_string()]),
-            score: 8.0,
-            documentation: ScorecardCheckDocs {
-                url: "https://test.url".to_string(),
-            },
-        };
-
-        assert_eq!(
-            CheckOutput::<()>::from(Ok(Some(&sc_check))),
-            CheckOutput {
-                passed: true,
-                details: Some("# Code-Review OpenSSF Scorecard check\n\n**Score**: 8 (check passes with score >= 5)\n\n**Reason**: reason\n\n**Details**: \n\n>details\n\n**Please see the [check documentation](https://test.url) in the ossf/scorecard repository for more details**".to_string()),
-                ..Default::default()
-            }
-        );
-    }
-
-    #[test]
-    fn check_output_from_scorecard_check_not_passed() {
-        let sc_check = ScorecardCheck {
-            name: "Code-Review".to_string(),
-            reason: "reason".to_string(),
-            details: Some(vec!["details".to_string()]),
-            score: 4.0,
-            documentation: ScorecardCheckDocs {
-                url: "https://test.url".to_string(),
-            },
-        };
-
-        assert_eq!(
-            CheckOutput::<()>::from(Ok(Some(&sc_check))),
-            CheckOutput {
-                passed: false,
-                details: Some("# Code-Review OpenSSF Scorecard check\n\n**Score**: 4 (check passes with score >= 5)\n\n**Reason**: reason\n\n**Details**: \n\n>details\n\n**Please see the [check documentation](https://test.url) in the ossf/scorecard repository for more details**".to_string()),
-                ..Default::default()
-            }
-        );
-    }
-
-    #[test]
-    fn check_output_from_scorecard_check_not_available() {
-        assert_eq!(
-            CheckOutput::<()>::from(Ok(None)),
-            CheckOutput {
-                passed: false,
-                ..Default::default()
-            }
-        );
-    }
-
-    #[test]
-    fn check_output_from_scorecard_check_failed() {
-        let err = format_err!("fake error");
-        let sc_check: Result<Option<&ScorecardCheck>, &Error> = Err(&err);
-
-        assert_eq!(
-            CheckOutput::<()>::from(sc_check),
-            CheckOutput {
-                failed: true,
-                fail_reason: Some("fake error".to_string()),
                 ..Default::default()
             }
         );

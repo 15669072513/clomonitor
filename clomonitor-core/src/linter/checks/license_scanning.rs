@@ -51,8 +51,6 @@ pub(crate) fn check(input: &CheckInput) -> Result<CheckOutput> {
 
 #[cfg(test)]
 mod tests {
-    use anyhow::format_err;
-
     use crate::linter::{
         datasource::github::md::MdRepository,
         metadata::{LicenseScanning, Metadata},
@@ -68,7 +66,6 @@ mod tests {
                 li: &LinterInput::default(),
                 cm_md: None,
                 gh_md: MdRepository::default(),
-                scorecard: Err(format_err!("no scorecard available")),
                 security_insights: Ok(None),
             })
             .unwrap(),
@@ -86,7 +83,6 @@ mod tests {
                     license_scanning: None,
                 }),
                 gh_md: MdRepository::default(),
-                scorecard: Err(format_err!("no scorecard available")),
                 security_insights: Ok(None),
             })
             .unwrap(),
@@ -106,7 +102,6 @@ mod tests {
                     }),
                 }),
                 gh_md: MdRepository::default(),
-                scorecard: Err(format_err!("no scorecard available")),
                 security_insights: Ok(None),
             })
             .unwrap(),

@@ -5,8 +5,6 @@ use crate::linter::{
     CheckSet,
 };
 
-use super::datasource::scorecard;
-
 /// Check identifier.
 pub(crate) const ID: CheckId = "maintained";
 
@@ -18,9 +16,7 @@ pub(crate) const CHECK_SETS: [CheckSet; 1] = [CheckSet::Code];
 
 /// Check main function.
 #[allow(clippy::unnecessary_wraps)]
-pub(crate) fn check(input: &CheckInput) -> Result<CheckOutput> {
-    if input.li.mode == "local" {
-        return Ok(CheckOutput::not_passed());
-    }
-    Ok(scorecard::get_check(&input.scorecard, ID).into())
+pub(crate) fn check(_input: &CheckInput) -> Result<CheckOutput> {
+    // 依赖 OpenSSF Scorecard 数据，scorecard 组件已移除，此检查由 linter 统一跳过
+    Ok(CheckOutput::not_passed())
 }

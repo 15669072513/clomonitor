@@ -113,14 +113,17 @@ pub(crate) fn should_skip_check(check_id: &str, check_sets: &[CheckSet]) -> bool
         return true;
     }
 
+    // Skip checks that relied on OpenSSF Scorecard data (scorecard dependency removed)
+    if CHECKS[check_id].scorecard_name.is_some() {
+        return true;
+    }
+
     false
 }
 
 #[cfg(test)]
 mod tests {
     use std::path::PathBuf;
-
-    use anyhow::format_err;
 
     use crate::linter::{
         adopters,
@@ -150,7 +153,6 @@ mod tests {
                         },
                         ..MdRepository::default()
                     },
-                    scorecard: Err(format_err!("no scorecard available")),
                     security_insights: Ok(None),
                 },
                 &["README*"],
@@ -174,7 +176,6 @@ mod tests {
                     },
                     cm_md: None,
                     gh_md: MdRepository::default(),
-                    scorecard: Err(format_err!("no scorecard available")),
                     security_insights: Ok(None),
                 },
                 &["ADOPTERS*"],
@@ -196,7 +197,6 @@ mod tests {
                     },
                     cm_md: None,
                     gh_md: MdRepository::default(),
-                    scorecard: Err(format_err!("no scorecard available")),
                     security_insights: Ok(None),
                 },
                 &["inexistent_file*"],

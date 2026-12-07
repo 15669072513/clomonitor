@@ -38,8 +38,6 @@ pub(crate) fn check(input: &CheckInput) -> Result<CheckOutput> {
 
 #[cfg(test)]
 mod tests {
-    use anyhow::format_err;
-
     use crate::linter::{
         datasource::github::md::{
             MdRepository, MdRepositoryDiscussions, MdRepositoryDiscussionsNodes,
@@ -59,7 +57,6 @@ mod tests {
                     discussions: MdRepositoryDiscussions { nodes: None },
                     ..MdRepository::default()
                 },
-                scorecard: Err(format_err!("no scorecard available")),
                 security_insights: Ok(None),
             })
             .unwrap(),
@@ -86,7 +83,6 @@ mod tests {
                     },
                     ..MdRepository::default()
                 },
-                scorecard: Err(format_err!("no scorecard available")),
                 security_insights: Ok(None),
             })
             .unwrap(),
@@ -113,7 +109,6 @@ mod tests {
                     },
                     ..MdRepository::default()
                 },
-                scorecard: Err(format_err!("no scorecard available")),
                 security_insights: Ok(None),
             })
             .unwrap(),
