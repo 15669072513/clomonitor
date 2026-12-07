@@ -30,7 +30,6 @@ serde_yaml = { workspace = true }
 time = { workspace = true }
 tokio = { workspace = true }
 tracing = { workspace = true }
-which = { workspace = true }
 
 [dev-dependencies]
 wiremock = { workspace = true }
