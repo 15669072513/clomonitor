@@ -1,0 +1,52 @@
+clomonitor-core/src/linter/check.rs
+  s_a9850eed779903::t_8ac71a765f55ac 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ed112daa4d5f49b4025d75a8befcc6f99a45e8cf",
+  "prompts": {},
+  "sessions": {
+    "s_a9850eed779903": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "3577e194-138d-4f8b-8d77-1317ec9bebc6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "15669072513 <lhq01844380@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_1c397eb6354e4a": 1,
+    "t_1ce0e99d77deae": 1,
+    "t_1d89920fcd64b6": 2,
+    "t_26206d82119fc4": 1,
+    "t_38c9a6f3aa5ea2": 1,
+    "t_46d9da9a688862": 1,
+    "t_47b0fabdebc7d8": 1,
+    "t_4ae12a92537ba0": 1,
+    "t_4dd1b26aeb020b": 1,
+    "t_584b5009d1bd28": 1,
+    "t_5d895dd62d8fb8": 1,
+    "t_5de15ef3f88fb8": 1,
+    "t_60ae7ba91c1484": 1,
+    "t_61f27e1d6d0b2c": 1,
+    "t_6e3848dd5c0d24": 1,
+    "t_750a3ae66f2362": 1,
+    "t_7b667392bd8ff4": 2,
+    "t_7d81c677e11be2": 1,
+    "t_8a01137fc63faf": 1,
+    "t_8ac71a765f55ac": 2,
+    "t_acad33846b2b82": 1,
+    "t_b49d0e48525b48": 1,
+    "t_bd0ef1f1dc7efb": 1,
+    "t_c0e4ecb0b2fdc8": 1,
+    "t_c8658154d18034": 1,
+    "t_cea0b5d3039d97": 1,
+    "t_e3bcecf3c63542": 1,
+    "t_ed14c80de83000": 1,
+    "t_f7e85dfc7ca1f2": 1,
+    "t_fbdeaa5ab8a5da": 1,
+    "t_fcea117d2fb387": 1
+  }
+}
