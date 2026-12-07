@@ -1,0 +1,14 @@
+Cargo.toml
+  h_31819e28c24c5f 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "82d1b419c3e536f4e8990fe96b7afd0c2dce6082",
+  "prompts": {},
+  "humans": {
+    "h_31819e28c24c5f": {
+      "author": "15669072513 <lhq01844380@antgroup.com>"
+    }
+  }
+}
