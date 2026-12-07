@@ -1,0 +1,60 @@
+clomonitor-core/src/linter/checks/util/helpers.rs
+  s_a9850eed779903::t_c06b28a7562f22 116-120
+clomonitor-core/src/linter/checks/token_permissions.rs
+  s_a9850eed779903::t_e61e449d614411 19-21
+clomonitor-core/src/linter/checks/code_review.rs
+  s_a9850eed779903::t_26e621acf17cbf 19-21
+clomonitor-core/src/linter/checks/maintained.rs
+  s_a9850eed779903::t_6822ab3283e4fe 19-21
+clomonitor-core/src/linter/checks/dependency_update_tool.rs
+  s_a9850eed779903::t_1f485eea923160 19-21
+clomonitor-core/src/linter/checks/signed_releases.rs
+  s_a9850eed779903::t_ed0da837199839 19-21
+clomonitor-core/src/linter/check.rs
+  s_a9850eed779903::t_fb6006a81f69c4 1,5
+clomonitor-core/src/linter/checks/dangerous_workflow.rs
+  s_a9850eed779903::t_76104c769cbf5d 19-21
+clomonitor-core/src/linter/checks/binary_artifacts.rs
+  s_a9850eed779903::t_122cec94eb5871 19-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "efac6e351c328128fa4eeb31af1749df8a35fc79",
+  "prompts": {},
+  "sessions": {
+    "s_a9850eed779903": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "3577e194-138d-4f8b-8d77-1317ec9bebc6",
+        "model": "GLM-5.3"
+      },
+      "human_author": "15669072513 <lhq01844380@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_09c1891e641f52": 3,
+    "t_122cec94eb5871": 3,
+    "t_19261ad9a4a162": 3,
+    "t_1f19ffa33dc5db": 3,
+    "t_1f485eea923160": 3,
+    "t_26e621acf17cbf": 3,
+    "t_2abd4559ac6643": 3,
+    "t_369b9df89da518": 3,
+    "t_651e8f870ffb3f": 3,
+    "t_6822ab3283e4fe": 3,
+    "t_70b0fb8c148f43": 3,
+    "t_75ea2b8a4e07e2": 3,
+    "t_76104c769cbf5d": 3,
+    "t_87cc1a7fec910d": 3,
+    "t_b00529c3bba0ba": 3,
+    "t_bb98b612795d8c": 3,
+    "t_c06b28a7562f22": 3,
+    "t_c63c8b292582f9": 3,
+    "t_e61e449d614411": 3,
+    "t_ec9562326c2144": 3,
+    "t_ed0da837199839": 3,
+    "t_f7d643eb5d157a": 3,
+    "t_fb6006a81f69c4": 3
+  }
+}
